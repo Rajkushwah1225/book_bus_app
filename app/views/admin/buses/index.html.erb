@@ -1,0 +1,19 @@
+<h1>Admin - Buses</h1>
+<%= link_to 'New Bus', new_admin_bus_path, class: 'btn btn-primary mb-3' %>
+<table class="table">
+  <thead><tr><th>Name</th><th>City</th><th>State</th><th>Seats</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% @buses.each do |bus| %>
+      <tr>
+        <td><%= bus.name %></td>
+        <td><%= bus.city %></td>
+        <td><%= bus.state %></td>
+        <td><%= bus.total_seats %></td>
+        <td>
+          <%= link_to 'Edit', edit_admin_bus_path(bus), class: 'btn btn-sm btn-secondary' %>
+          <%= link_to 'Delete', admin_bus_path(bus), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-sm btn-danger' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

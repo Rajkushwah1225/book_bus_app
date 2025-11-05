@@ -1,0 +1,16 @@
+<h1>Available Buses</h1>
+<div class="row">
+  <% @buses.each do |bus| %>
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title"><%= bus.name %></h5>
+          <p class="card-text"><%= bus.city %>, <%= bus.state %></p>
+          <p>Seats available: <%= bus.available_seats %></p>
+          <p>Price: ₹<%= number_with_precision(bus.price, precision: 2) %></p>
+          <%= link_to 'View & Book', bus_path(bus), class: 'btn btn-primary' %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

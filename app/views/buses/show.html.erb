@@ -1,0 +1,10 @@
+<h2><%= @bus.name %></h2>
+<p><%= @bus.city %>, <%= @bus.state %></p>
+<p>Available seats: <%= @bus.available_seats %></p>
+<p>Price: ₹<%= number_with_precision(@bus.price, precision: 2) %></p>
+
+<% if user_signed_in? %>
+  <%= link_to 'Book', new_bus_booking_path(@bus), class: 'btn btn-success' %>
+<% else %>
+  <%= link_to 'Sign in to book', new_user_session_path, class: 'btn btn-primary' %>
+<% end %>
